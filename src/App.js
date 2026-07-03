@@ -31,49 +31,76 @@ function calculateWinner(squares) {
   return false;
 }
 
-export default function Board() {
-  const [xIsNext, setXIsNext] = useState(true);
-  const [winner, setWinner] = useState(false);
-  const [squares, setSquares] = useState(Array(9).fill(null));
-
+function Board({xIsNext, board, play}) {
   function handleClick(i) {
-    if (winner) {
+    if (board[i]) {
       return;
     }
 
-    if (squares[i]) {
-      return;
-    }
+    const boardCopy = board.slice();
+    boardCopy[i] = xIsNext ? 'X' : 'O';
+    play(boardCopy);
 
-    const nextSquares = squares.slice();
-    nextSquares[i] = xIsNext ? 'X' : 'O';
-    setXIsNext(!xIsNext);
-    setSquares(nextSquares);
-
-    const hasWinner = calculateWinner(nextSquares);
-    if (hasWinner) {
-      setWinner(true);
-      alert(`Winner: ${nextSquares[i]}`);
-    }
   }
 
   return (
     <>
+      
       <div className="board-row">
-        <Square value={squares[0]} onClick={() => handleClick(0)} />
-        <Square value={squares[1]} onClick={() => handleClick(1)} />
-        <Square value={squares[2]} onClick={() => handleClick(2)} />
+        <Square value={board[0]} onClick={() => handleClick(0)} />
+        <Square value={board[1]} onClick={() => handleClick(1)} />
+        <Square value={board[2]} onClick={() => handleClick(2)} />
       </div>
       <div className="board-row">
-        <Square value={squares[3]} onClick={() => handleClick(3)} />
-        <Square value={squares[4]} onClick={() => handleClick(4)} />
-        <Square value={squares[5]} onClick={() => handleClick(5)} />
+        <Square value={board[3]} onClick={() => handleClick(3)} />
+        <Square value={board[4]} onClick={() => handleClick(4)} />
+        <Square value={board[5]} onClick={() => handleClick(5)} />
       </div>
       <div className="board-row">
-        <Square value={squares[6]} onClick={() => handleClick(6)} />
-        <Square value={squares[7]} onClick={() => handleClick(7)} />
-        <Square value={squares[8]} onClick={() => handleClick(8)} />
+        <Square value={board[6]} onClick={() => handleClick(6)} />
+        <Square value={board[7]} onClick={() => handleClick(7)} />
+        <Square value={board[8]} onClick={() => handleClick(8)} />
       </div>
     </>
+  );
+}
+
+
+export default function Game() {
+  const [winner, setWinner] = useState(false);
+  const [xIsNext, setXIsNext] = useState(true);
+  const [history, setHistory] = useState([Array(9).fill(null)]);
+  const currentBoard = history[history.length - 1];
+
+  function Play(board) {
+    if (winner) {
+      return
+    }
+
+    history.push(board)
+    setHistory(history)
+    setXIsNext(!xIsNext);
+
+    if (calculateWinner(board)) {
+      setWinner(true);
+    }
+
+    return false;
+  }
+
+  let status;
+  if (winner) {
+    status = 'Winner: ' + (!xIsNext ? 'X' : 'O');
+  } else {
+    status = 'Next player: ' + (xIsNext ? 'X' : 'O');
+  }
+  
+  return (
+    <div className="game">
+      <div className="status">{status}</div>
+      <div className="game-board">
+        <Board xIsNext={xIsNext} board={currentBoard} play={Play}/>
+      </div>
+    </div>
   );
 }
