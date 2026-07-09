@@ -80,12 +80,14 @@
   .status {
     margin-bottom: 1em;
   }
-  .game {
-    display: flex;
-    flex-direction: column;
-  }
-  
   .game-info {
-    margin-left: 20px;
+    margin-right: 50px;
+  }
+  .game {
+    width: fit-content;
+    margin: auto;
+  }
+  .game-board {
+    display: flex;
   }
   

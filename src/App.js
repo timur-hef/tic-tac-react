@@ -88,6 +88,25 @@ export default function Game() {
     return false;
   }
 
+  function jumpTo(nextMove) {
+    // TODO
+  }
+
+  const moves = history.map((squares, move) => {
+    let description;
+    if (move > 0) {
+      description = 'Go to move #' + move;
+    } else {
+      description = 'Go to game start';
+    }
+    return (
+      <li>
+        <button onClick={() => jumpTo(move)}>{description}</button>
+      </li>
+    );
+  });
+
+
   let status;
   if (winner) {
     status = 'Winner: ' + (!xIsNext ? 'X' : 'O');
@@ -97,9 +116,14 @@ export default function Game() {
   
   return (
     <div className="game">
-      <div className="status">{status}</div>
       <div className="game-board">
-        <Board xIsNext={xIsNext} board={currentBoard} play={Play}/>
+        <div className="game-info">
+          <ol>{moves}</ol>
+        </div>
+        <div className="board">
+          <div className="status">{status}</div>
+          <Board xIsNext={xIsNext} board={currentBoard} play={Play}/>
+        </div>
       </div>
     </div>
   );
